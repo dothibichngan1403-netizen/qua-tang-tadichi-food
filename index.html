@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Món quà gửi tặng đến Tadichi Food — Kính chúc Tadichi Food ngày một phát triển</title>
+  <meta name="description" content="Món quà tri ân 4D chuẩn 6 Trang Lộc gửi tặng Tadichi Food (Dang Thai Duy) từ Ngân Đỗ — 0902.65.2225. Giai điệu ấm áp: Mary's Boy Child.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FDF8F0;
+      --cream-soft: #FFFDF9;
+      --cream-warm: #F5E9D6;
+      --amber: #D48A2A;
+      --amber-bright: #E5A93C;
+      --wine: #8C2D3B;
+      --wine-deep: #6E1F2B;
+      --wine-dark: #4D151F;
+      --gold: #C99A3E;
+      --gold-light: #F3D992;
+      --gold-pale: #FBF1D4;
+      --espresso: #3B241A;
+      --espresso-soft: #5C3D2E;
+      --border-gold: rgba(201, 154, 62, 0.42);
+      --shadow-warm: 0 18px 48px rgba(59, 36, 26, 0.14);
+      --shadow-deep: 0 26px 64px rgba(77, 21, 31, 0.22);
+      --font-scale: 1;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: calc(18.5px * var(--font-scale));
+      line-height: 1.75;
+      color: var(--espresso);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(243, 217, 146, 0.32), transparent 36%),
+        radial-gradient(circle at 88% 22%, rgba(212, 138, 42, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(140, 45, 59, 0.08), transparent 46%),
+        var(--cream);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Ambient 4D Champagne Bokeh Canvas */
+    #bokehCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.72;
+    }
+
+    /* Light bloom flash when opening the gift */
+    .gift-bloom {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 950;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 248, 224, 0.96) 0%, rgba(243, 217, 146, 0.65) 38%, rgba(212, 138, 42, 0) 75%);
+      transform: scale(0.6);
+      transition: opacity 0.9s ease, transform 1.2s var(--ease-luxe);
+    }
+
+    .gift-bloom.active {
+      opacity: 1;
+      transform: scale(1.6);
+    }
+
+    /* ==================== WELCOME OVERLAY ==================== */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(243, 217, 146, 0.25), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(212, 138, 42, 0.22), transparent 50%),
+        linear-gradient(160deg, #4D151F 0%, #6E1F2B 48%, #3B1820 100%);
+      color: var(--cream-soft);
+      overflow-y: auto;
+      transition: opacity 0.95s var(--ease-luxe), transform 1.05s var(--ease-luxe), visibility 0.95s;
+    }
+
+    .welcome-overlay.is-hidden {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-card {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      padding: 40px 30px 38px;
+      border-radius: 28px;
+      background: linear-gradient(170deg, rgba(255, 250, 240, 0.11), rgba(255, 244, 224, 0.05));
+      border: 1.5px solid rgba(243, 217, 146, 0.58);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45), inset 0 0 0 6px rgba(243, 217, 146, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      text-align: center;
+      animation: cardFloatIn 1s var(--ease-luxe) both;
+    }
+
+    @keyframes cardFloatIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .welcome-corner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--gold-light);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .welcome-corner.tl { top: 14px; left: 14px; border-right: none; border-bottom: none; border-top-left-radius: 10px; }
+    .welcome-corner.tr { top: 14px; right: 14px; border-left: none; border-bottom: none; border-top-right-radius: 10px; }
+    .welcome-corner.bl { bottom: 14px; left: 14px; border-right: none; border-top: none; border-bottom-left-radius: 10px; }
+    .welcome-corner.br { bottom: 14px; right: 14px; border-left: none; border-top: none; border-bottom-right-radius: 10px; }
+
+    .welcome-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(243, 217, 146, 0.16);
+      border: 1px solid rgba(243, 217, 146, 0.55);
+      color: var(--gold-light);
+      font-size: 0.85em;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .welcome-avatar-wrap {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, #F3D992, #D48A2A, #FBF1D4, #C99A3E);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 28px rgba(243, 217, 146, 0.36);
+    }
+
+    .welcome-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 22%;
+      border: 3px solid var(--wine-deep);
+    }
+
+    .welcome-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.6em, 4.4vw, 2.2em);
+      font-weight: 700;
+      line-height: 1.32;
+      color: #FFF6E0;
+      margin: 0 0 14px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .welcome-meta {
+      font-size: 0.96em;
+      color: rgba(255, 244, 224, 0.92);
+      margin: 0 0 10px;
+    }
+
+    .welcome-song {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0 28px;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(243, 217, 146, 0.32);
+      color: var(--gold-light);
+      font-size: 0.88em;
+      font-weight: 500;
+    }
+
+    .btn-open-gift {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 58px;
+      padding: 15px 34px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #F6E0A0 0%, #D99B32 50%, #F3D992 100%);
+      background-size: 220% auto;
+      color: var(--wine-dark);
+      font-size: 1.04em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 12px 30px rgba(212, 138, 42, 0.45), 0 0 0 4px rgba(243, 217, 146, 0.2);
+      transition: transform 0.28s var(--ease-luxe), box-shadow 0.28s var(--ease-luxe), background-position 0.6s ease;
+      animation: pulseGlow 2.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 12px 30px rgba(212, 138, 42, 0.45), 0 0 0 4px rgba(243, 217, 146, 0.22); }
+      50% { box-shadow: 0 14px 38px rgba(243, 217, 146, 0.62), 0 0 0 9px rgba(243, 217, 146, 0.14); }
+    }
+
+    .btn-open-gift:hover, .btn-open-gift:focus-visible {
+      transform: translateY(-2px) scale(1.03);
+      background-position: right center;
+      outline: none;
+    }
+
+    /* ==================== FLOATING UTILITY BAR ==================== */
+    .utility-bar {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      max-width: calc(100vw - 16px);
+      padding: 6px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 252, 245, 0.92);
+      border: 1.5px solid var(--border-gold);
+      box-shadow: 0 10px 30px rgba(59, 36, 26, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .loc-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .loc-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 50%;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--espresso-soft);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: all 0.25s var(--ease-luxe);
+    }
+
+    .loc-dot:hover {
+      background: var(--gold-pale);
+      color: var(--wine-deep);
+    }
+
+    .loc-dot.active {
+      background: linear-gradient(135deg, var(--wine), var(--wine-deep));
+      color: #FFF9EE;
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(110, 31, 43, 0.3);
+    }
+
+    .util-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--border-gold);
+      flex-shrink: 0;
+    }
+
+    .font-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      height: 36px;
+      padding: 0 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-gold);
+      background: var(--cream-soft);
+      color: var(--wine-deep);
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .font-btn:hover, .font-btn:focus-visible {
+      background: var(--gold-pale);
+      border-color: var(--amber);
+      outline: none;
+    }
+
+    .music-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, var(--wine), var(--wine-deep));
+      color: #FFF9EE;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .music-toggle:hover, .music-toggle:focus-visible {
+      background: linear-gradient(135deg, #9C3444, var(--wine));
+      outline: none;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 13px;
+    }
+
+    .eq-bars span {
+      display: block;
+      width: 3px;
+      border-radius: 2px;
+      background: var(--gold-light);
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+
+    .music-toggle.playing .eq-bars span:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite alternate; }
+    .music-toggle.playing .eq-bars span:nth-child(2) { animation: eqBounce 0.55s ease-in-out 0.15s infinite alternate; }
+    .music-toggle.playing .eq-bars span:nth-child(3) { animation: eqBounce 0.8s ease-in-out 0.08s infinite alternate; }
+
+    @keyframes eqBounce {
+      from { height: 4px; }
+      to { height: 13px; }
+    }
+
+    /* ==================== MAIN WRAPPER & TRANG LỘC SECTIONS ==================== */
+    main {
+      position: relative;
+      z-index: 2;
+      padding-top: 70px;
+    }
+
+    .loc-section {
+      position: relative;
+      padding: 68px 20px;
+      max-width: 1120px;
+      margin: 0 auto;
+      scroll-margin-top: 72px;
+    }
+
+    .loc-divider {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 24px;
+      color: var(--gold);
+      opacity: 0.78;
+    }
+
+    .loc-divider::before, .loc-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .loc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, rgba(140, 45, 59, 0.1), rgba(212, 138, 42, 0.14));
+      border: 1px solid var(--border-gold);
+      color: var(--wine-deep);
+      font-size: 0.82em;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 40px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.75em, 3.8vw, 2.55em);
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--wine-deep);
+      margin: 0 0 14px;
+    }
+
+    .section-subtitle {
+      font-size: 1em;
+      color: var(--espresso-soft);
+      margin: 0;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s var(--ease-luxe), transform 0.75s var(--ease-luxe);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==================== TRANG LỘC 1: HERO ==================== */
+    .hero-section {
+      padding-top: 32px;
+      padding-bottom: 58px;
+    }
+
+    .hero-shell {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      background: var(--cream-soft);
+      border: 1.5px solid var(--border-gold);
+      box-shadow: var(--shadow-deep);
+    }
+
+    .hero-cover-band {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 5.6;
+      min-height: 200px;
+      max-height: 295px;
+      overflow: hidden;
+      background: #2C1B14;
+    }
+
+    .hero-cover-band img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      filter: saturate(1.06) brightness(0.84);
+      transform: scale(1.02);
+    }
+
+    .hero-cover-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(59, 36, 26, 0.25) 0%, rgba(110, 31, 43, 0.35) 55%, rgba(255, 253, 249, 0.98) 100%);
+    }
+
+    .hero-cover-tag {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(59, 36, 26, 0.65);
+      border: 1px solid rgba(243, 217, 146, 0.6);
+      color: var(--gold-light);
+      font-size: 0.78em;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-body {
+      position: relative;
+      margin-top: -70px;
+      padding: 0 34px 36px;
+      text-align: center;
+    }
+
+    .hero-avatar-ring {
+      width: 152px;
+      height: 152px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, var(--gold-light), var(--amber), var(--cream-soft), var(--gold));
+      box-shadow: 0 14px 36px rgba(59, 36, 26, 0.24);
+    }
+
+    .hero-avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 22%;
+      border: 4px solid var(--cream-soft);
+      cursor: zoom-in;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.7em, 4vw, 2.65em);
+      font-weight: 800;
+      line-height: 1.28;
+      color: var(--wine-deep);
+      margin: 0 auto 14px;
+      max-width: 840px;
+    }
+
+    .hero-identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 18px;
+      margin: 14px auto 22px;
+      font-size: 0.94em;
+      color: var(--espresso);
+      font-weight: 600;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-pale);
+      border: 1px solid var(--border-gold);
+      color: var(--espresso);
+    }
+
+    .hero-lead {
+      max-width: 740px;
+      margin: 0 auto 28px;
+      color: var(--espresso-soft);
+      font-size: 1.02em;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 50px;
+      padding: 12px 28px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, var(--wine) 0%, var(--wine-deep) 100%);
+      color: #FFF9EE;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96em;
+      box-shadow: 0 10px 26px rgba(110, 31, 43, 0.28);
+      transition: transform 0.25s var(--ease-luxe), box-shadow 0.25s var(--ease-luxe);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(110, 31, 43, 0.36);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 50px;
+      padding: 12px 26px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--gold);
+      background: var(--cream-soft);
+      color: var(--wine-deep);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95em;
+      transition: all 0.25s var(--ease-luxe);
+    }
+
+    .btn-secondary:hover {
+      background: var(--gold-pale);
+      transform: translateY(-2px);
+    }
+
+    /* ==================== TRANG LỘC 2: STORY ==================== */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .luxe-card {
+      background: var(--cream-soft);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-warm);
+      transition: transform 0.35s var(--ease-luxe), box-shadow 0.35s var(--ease-luxe);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .tilt-card:hover {
+        transform: translateY(-5px) rotateX(1.5deg) rotateY(-1deg);
+        box-shadow: 0 24px 54px rgba(59, 36, 26, 0.18);
+      }
+    }
+
+    .story-timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 18px;
+    }
+
+    .story-timeline li {
+      position: relative;
+      padding-left: 26px;
+      border-left: 2.5px solid rgba(212, 138, 42, 0.55);
+    }
+
+    .story-timeline li::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 8px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--amber));
+      border: 2px solid var(--wine-deep);
+    }
+
+    .timeline-label {
+      font-weight: 700;
+      color: var(--wine-deep);
+      font-size: 0.96em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .timeline-text {
+      color: var(--espresso-soft);
+      font-size: 0.95em;
+      margin: 0;
+    }
+
+    .story-quote {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--gold-pale), #FFF9ED);
+      border-left: 4px solid var(--amber);
+      font-style: italic;
+      color: var(--espresso);
+      font-size: 0.96em;
+    }
+
+    .story-visual-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* ==================== SMART PHOTO FRAMES ==================== */
+    .photo-frame-hd {
+      width: 100%;
+      background: var(--cream-soft);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-gold);
+      box-shadow: 0 12px 32px rgba(59, 36, 26, 0.14);
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .photo-frame-hd img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.5s var(--ease-luxe);
+    }
+
+    .photo-frame-hd:hover img {
+      transform: scale(1.025);
+    }
+
+    /* Passe-partout art frame for portrait / sub-HD original photos */
+    .photo-frame-art {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      padding: 13px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #FFFDF8, #F4E9D6);
+      border: 2px solid var(--gold);
+      box-shadow:
+        inset 0 0 0 4px #FFFDF9,
+        inset 0 0 0 5.5px rgba(201, 154, 62, 0.6),
+        0 14px 36px rgba(59, 36, 26, 0.16);
+      cursor: zoom-in;
+      transition: transform 0.35s var(--ease-luxe), box-shadow 0.35s var(--ease-luxe);
+    }
+
+    .photo-frame-art:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        inset 0 0 0 4px #FFFDF9,
+        inset 0 0 0 5.5px rgba(201, 154, 62, 0.8),
+        0 20px 44px rgba(59, 36, 26, 0.2);
+    }
+
+    .photo-frame-art img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .photo-caption-bar {
+      margin-top: 10px;
+      font-size: 0.88em;
+      line-height: 1.55;
+      color: var(--espresso-soft);
+      text-align: center;
+    }
+
+    .photo-caption-bar strong {
+      color: var(--wine-deep);
+    }
+
+    /* ==================== TRANG LỘC 3: HIGHLIGHTS ==================== */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .highlight-card {
+      background: var(--cream-soft);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-warm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.35s var(--ease-luxe), box-shadow 0.35s var(--ease-luxe);
+    }
+
+    .highlight-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--wine), var(--wine-deep));
+      color: var(--gold-light);
+      font-size: 22px;
+      box-shadow: 0 8px 18px rgba(110, 31, 43, 0.22);
+    }
+
+    .highlight-tag {
+      font-size: 0.78em;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .highlight-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.32em;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--wine-deep);
+      margin: 0;
+    }
+
+    .highlight-desc {
+      margin: 0;
+      color: var(--espresso-soft);
+      font-size: 0.94em;
+    }
+
+    .product-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .product-pill {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-pale);
+      border: 1px solid rgba(201, 154, 62, 0.45);
+      color: var(--espresso);
+      font-size: 0.82em;
+      font-weight: 600;
+    }
+
+    /* ==================== TRANG LỘC 4: GALLERY ==================== */
+    .gallery-hd-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    .gallery-art-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      align-items: start;
+    }
+
+    .gallery-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid rgba(201, 154, 62, 0.35);
+      border-radius: 22px;
+      padding: 18px 16px 20px;
+      box-shadow: 0 10px 28px rgba(59, 36, 26, 0.08);
+    }
+
+    .gallery-item .photo-frame-art {
+      max-width: 100%;
+    }
+
+    .gallery-item-hd {
+      background: var(--cream-soft);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 16px 16px 20px;
+      box-shadow: var(--shadow-warm);
+    }
+
+    .gallery-item-date {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 3px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-pale);
+      color: var(--wine-deep);
+      font-size: 0.78em;
+      font-weight: 700;
+    }
+
+    .gallery-item-caption {
+      margin: 8px 0 0;
+      text-align: center;
+      font-size: 0.9em;
+      line-height: 1.58;
+      color: var(--espresso);
+    }
+
+    .gallery-hint {
+      text-align: center;
+      font-size: 0.88em;
+      color: var(--espresso-soft);
+      margin: 0 0 28px;
+      font-style: italic;
+    }
+
+    /* ==================== TRANG LỘC 5: BLESSING LETTER ==================== */
+    .letter-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+      padding: 46px 42px;
+      border-radius: 30px;
+      background:
+        linear-gradient(175deg, #FFFDF8 0%, #FBF3E4 100%);
+      border: 2px solid var(--gold);
+      box-shadow:
+        inset 0 0 0 8px rgba(255, 253, 249, 0.85),
+        inset 0 0 0 10px rgba(201, 154, 62, 0.32),
+        var(--shadow-deep);
+    }
+
+    .letter-greeting {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.42em;
+      font-weight: 700;
+      color: var(--wine-deep);
+      margin: 0 0 20px;
+    }
+
+    .letter-wrap p {
+      margin: 0 0 18px;
+      font-size: 1.02em;
+      color: var(--espresso);
+      text-align: left;
+    }
+
+    .letter-highlight {
+      margin: 26px 0;
+      padding: 20px 24px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(140, 45, 59, 0.08), rgba(212, 138, 42, 0.14));
+      border: 1.5px solid var(--border-gold);
+      text-align: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.18em;
+      font-weight: 700;
+      color: var(--wine-deep);
+      line-height: 1.5;
+    }
+
+    .signature-block {
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px dashed var(--gold);
+      text-align: right;
+    }
+
+    .signature-label {
+      font-size: 0.9em;
+      color: var(--espresso-soft);
+      margin: 0 0 4px;
+    }
+
+    .signature-script {
+      font-family: 'Dancing Script', Georgia, serif;
+      font-size: 2.35em;
+      font-weight: 700;
+      color: var(--wine-deep);
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .signature-contact {
+      font-weight: 700;
+      font-size: 1em;
+      color: var(--amber);
+      margin: 4px 0 0;
+      letter-spacing: 0.02em;
+    }
+
+    /* ==================== TRANG LỘC 6: CONNECT ==================== */
+    .connect-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .connect-fb-card {
+      background: linear-gradient(155deg, var(--wine-deep) 0%, var(--wine-dark) 100%);
+      color: var(--cream-soft);
+      border-radius: 26px;
+      padding: 36px 32px;
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow-deep);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .connect-fb-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.65em;
+      color: var(--gold-light);
+      margin: 0 0 10px;
+    }
+
+    .connect-fb-card p {
+      margin: 0;
+      color: rgba(255, 248, 236, 0.92);
+      font-size: 0.96em;
+    }
+
+    .btn-fb-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 24px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #F6E0A0 0%, #D99B32 100%);
+      color: var(--wine-dark);
+      font-weight: 700;
+      font-size: 1em;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+      transition: transform 0.25s var(--ease-luxe);
+    }
+
+    .btn-fb-gold:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-web-subtle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(243, 217, 146, 0.55);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.9em;
+      font-weight: 600;
+      transition: background 0.25s ease;
+    }
+
+    .btn-web-subtle:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .keepsake-card {
+      background: var(--cream-soft);
+      border: 2px solid var(--gold);
+      border-radius: 26px;
+      padding: 36px 30px;
+      box-shadow: var(--shadow-warm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .keepsake-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.55em;
+      color: var(--wine-deep);
+      margin: 0 0 8px;
+    }
+
+    .keepsake-phone {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-pale);
+      border: 1.5px solid var(--gold);
+      font-size: 1.3em;
+      font-weight: 800;
+      color: var(--wine-deep);
+      letter-spacing: 0.04em;
+      margin: 6px 0;
+    }
+
+    .contact-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-gold);
+      background: var(--cream);
+      color: var(--wine-deep);
+      font-weight: 700;
+      font-size: 0.9em;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .contact-btn:hover {
+      background: var(--gold-pale);
+      border-color: var(--amber);
+    }
+
+    .contact-btn.primary-call {
+      background: var(--wine-deep);
+      color: #FFF9EE;
+      border-color: var(--gold);
+    }
+
+    .contact-btn.primary-call:hover {
+      background: var(--wine);
+    }
+
+    .btn-copy-full {
+      grid-column: 1 / -1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      border-radius: var(--radius-pill);
+      border: 1.5px dashed var(--amber);
+      background: #FFF9EE;
+      color: var(--espresso);
+      font-weight: 600;
+      font-size: 0.9em;
+    }
+
+    .btn-copy-full:hover {
+      background: var(--gold-pale);
+    }
+
+    /* ==================== FOOTER ==================== */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      margin-top: 32px;
+      padding: 36px 20px 54px;
+      text-align: center;
+      border-top: 1px solid var(--border-gold);
+      background: linear-gradient(180deg, rgba(253, 248, 240, 0), rgba(245, 233, 214, 0.65));
+      color: var(--espresso-soft);
+      font-size: 0.9em;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.15em;
+      color: var(--wine-deep);
+      margin-bottom: 6px;
+    }
+
+    /* ==================== LIGHTBOX ==================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(28, 12, 16, 0.93);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      max-width: min(92vw, 960px);
+      max-height: 76vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 14px;
+      border: 2px solid var(--gold-light);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      max-width: 780px;
+      margin-top: 16px;
+      text-align: center;
+      color: #FFF4DF;
+      font-size: 0.95em;
+      line-height: 1.6;
+    }
+
+    .lb-btn {
+      position: fixed;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-light);
+      background: rgba(77, 21, 31, 0.85);
+      color: #FFF8EA;
+      font-size: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .lb-btn:hover {
+      background: var(--wine);
+      transform: scale(1.06);
+    }
+
+    .lb-close { top: 18px; right: 18px; }
+    .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+    .lb-prev:hover, .lb-next:hover { transform: translateY(-50%) scale(1.06); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 1300;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      background: var(--wine-dark);
+      color: #FFF9EE;
+      border: 1.5px solid var(--gold-light);
+      font-size: 0.92em;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s var(--ease-luxe);
+      white-space: nowrap;
+      max-width: calc(100vw - 24px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 960px) {
+      .story-grid, .connect-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-art-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .highlights-grid, .gallery-hd-row {
+        grid-template-columns: 1fr;
+      }
+      .gallery-art-grid {
+        grid-template-columns: 1fr;
+      }
+      .loc-section {
+        padding: 48px 14px;
+      }
+      .hero-section {
+        padding-top: 22px;
+      }
+      .hero-body {
+        padding: 0 18px 30px;
+        margin-top: -64px;
+      }
+      .hero-avatar-ring {
+        width: 126px;
+        height: 126px;
+      }
+      .luxe-card, .letter-wrap, .connect-fb-card, .keepsake-card {
+        padding: 24px 18px;
+      }
+      .welcome-card {
+        padding: 32px 18px 30px;
+      }
+      .contact-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .utility-bar {
+        top: 8px;
+        padding: 5px 6px;
+        gap: 3px;
+        width: calc(100vw - 12px);
+        justify-content: space-between;
+      }
+      .loc-nav {
+        gap: 2px;
+      }
+      .loc-dot {
+        width: 26px;
+        height: 28px;
+        min-width: 26px;
+        font-size: 12px;
+      }
+      .util-divider {
+        height: 18px;
+      }
+      .font-btn {
+        min-width: 30px;
+        height: 30px;
+        padding: 0 5px;
+        font-size: 12px;
+      }
+      .music-toggle {
+        height: 30px;
+        padding: 0 9px;
+        font-size: 12px;
+        gap: 5px;
+      }
+      .music-label {
+        display: none;
+      }
+      main {
+        padding-top: 56px;
+      }
+      .btn-fb-gold {
+        font-size: 0.9em;
+        padding: 12px 16px;
+        gap: 7px;
+      }
+      .btn-web-subtle {
+        font-size: 0.85em;
+        padding: 10px 14px;
+        text-align: center;
+      }
+      .lb-prev, .lb-next {
+        top: auto;
+        bottom: 20px;
+        transform: none;
+      }
+      .lb-prev:hover, .lb-next:hover {
+        transform: scale(1.06);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Audio -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="assets/audio/marys-boy-child.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 4D Ambient Champagne Bokeh Canvas -->
+  <canvas id="bokehCanvas" aria-hidden="true"></canvas>
+
+  <!-- Warm Golden Light Bloom Transition -->
+  <div id="giftBloom" class="gift-bloom" aria-hidden="true"></div>
+
+  <!-- ==================== WELCOME OVERLAY ==================== -->
+  <div id="welcomeOverlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <span class="welcome-corner tl"></span>
+      <span class="welcome-corner tr"></span>
+      <span class="welcome-corner bl"></span>
+      <span class="welcome-corner br"></span>
+
+      <div class="welcome-seal">✦ Thiệp Quà Tặng · 6 Trang Lộc ✦</div>
+
+      <div class="welcome-avatar-wrap">
+        <img src="assets/images/avatar.jpg" alt="Chân dung Dang Thai Duy — Tadichi Food" data-orig-w="954" data-orig-h="960">
+      </div>
+
+      <h1 id="welcomeTitle" class="welcome-title">
+        Món quà gửi tặng đến Tadichi Food - Kính chúc Tadichi Food ngày một phát triển
+      </h1>
+
+      <p class="welcome-meta">
+        Trân trọng gửi tặng đến <strong>Tadichi Food</strong> &amp; <strong>Dang Thai Duy</strong><br>
+        Từ <strong>Ngân Đỗ</strong> · Điện thoại / Zalo: <strong>0902.65.2225</strong>
+      </p>
+
+      <div class="welcome-song">
+        <span>♪</span>
+        <span>Giai điệu: Mary's Boy Child (Boney M.)</span>
+      </div>
+
+      <div>
+        <button id="openGiftBtn" type="button" class="btn-open-gift">
+          <span>🎁</span>
+          <span>Chạm Để Mở Món Quà</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING UTILITY BAR ==================== -->
+  <nav class="utility-bar" aria-label="Điều hướng 6 Trang Lộc và tiện ích">
+    <div class="loc-nav">
+      <a href="#loc-1" class="loc-dot active" data-nav="1" title="Trang Lộc 1">1</a>
+      <a href="#loc-2" class="loc-dot" data-nav="2" title="Trang Lộc 2">2</a>
+      <a href="#loc-3" class="loc-dot" data-nav="3" title="Trang Lộc 3">3</a>
+      <a href="#loc-4" class="loc-dot" data-nav="4" title="Trang Lộc 4">4</a>
+      <a href="#loc-5" class="loc-dot" data-nav="5" title="Trang Lộc 5">5</a>
+      <a href="#loc-6" class="loc-dot" data-nav="6" title="Trang Lộc 6">6</a>
+    </div>
+    <span class="util-divider" aria-hidden="true"></span>
+    <button id="fontDownBtn" type="button" class="font-btn" aria-label="Thu nhỏ cỡ chữ" title="Thu nhỏ chữ">A-</button>
+    <button id="fontUpBtn" type="button" class="font-btn" aria-label="Phóng to cỡ chữ" title="Phóng to chữ">A+</button>
+    <span class="util-divider" aria-hidden="true"></span>
+    <button id="musicToggleBtn" type="button" class="music-toggle" aria-label="Bật hoặc tắt nhạc nền" aria-pressed="false">
+      <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="music-label">Bật nhạc</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT: 6 TRANG LỘC ==================== -->
+  <main>
+
+    <!-- TRANG LỘC 1: CHÀO ĐÓN & DẤU ẤN TADICHI FOOD -->
+    <section id="loc-1" data-loc="1" class="loc-section hero-section">
+      <div class="hero-shell reveal is-visible">
+        <div class="hero-cover-band">
+          <img src="assets/images/cover.jpg" alt="Khung cảnh vườn quê xanh mát vùng quê Quảng Ngãi — Ảnh bìa Facebook Dang Thai Duy" data-orig-w="2048" data-orig-h="1536">
+          <div class="hero-cover-scrim"></div>
+          <span class="hero-cover-tag">Trang Lộc 1 · Đại Cát Đại Lợi</span>
+        </div>
+
+        <div class="hero-body">
+          <div class="hero-avatar-ring">
+            <img src="assets/images/avatar.jpg" alt="Chân dung CEO Dang Thai Duy — Cty TNHH Thực Phẩm Tadichi" data-orig-w="954" data-orig-h="960" data-lightbox="true" data-caption="Chân dung Dang Thai Duy — CEO Cty TNHH Thực Phẩm Tadichi (Ảnh đại diện Facebook).">
+          </div>
+
+          <div class="loc-badge">✦ Trang Lộc 1 · Chào Đón &amp; Dấu Ấn ✦</div>
+
+          <h2 class="hero-title">
+            Món quà gửi tặng đến Tadichi Food - Kính chúc Tadichi Food ngày một phát triển
+          </h2>
+
+          <div class="hero-identity">
+            <span class="hero-chip">🏢 Cty TNHH Thực Phẩm Tadichi</span>
+            <span class="hero-chip">👤 Dang Thai Duy (CEO)</span>
+            <span class="hero-chip">📍 TP. Hồ Chí Minh · Quê Quảng Ngãi</span>
+          </div>
+
+          <p class="hero-lead">
+            Trong không khí ấm áp của giai điệu <em>“Mary's Boy Child”</em>, món quà nhỏ này được chăm chút bằng cả sự trân quý, lưu giữ những dấu ấn chân thật và đẹp đẽ nhất của <strong>Tadichi Food</strong> cùng người dẫn dắt tâm huyết <strong>Dang Thai Duy</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#loc-4" class="btn-primary">✨ Xem Khoảnh Khắc Đáng Nhớ</a>
+            <a href="#loc-5" class="btn-secondary">💌 Đọc Lời Chúc Tri Ân</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="loc-divider" aria-hidden="true"><span>✦</span></div>
+
+    <!-- TRANG LỘC 2: CÂU CHUYỆN & HÀNH TRÌNH KHỞI SẮC -->
+    <section id="loc-2" data-loc="2" class="loc-section">
+      <div class="section-header reveal">
+        <div class="loc-badge">✦ Trang Lộc 2 · Câu Chuyện &amp; Hành Trình ✦</div>
+        <h2 class="section-title">Hành Trình Khởi Sắc Từ Nền Tảng Vững Chắc</h2>
+        <p class="section-subtitle">
+          Từng dấu mốc được ghi nhận trực tiếp từ trang cá nhân của <strong>Dang Thai Duy</strong> — mộc mạc, chân thành và đầy bản lĩnh.
+        </p>
+      </div>
+
+      <div class="story-grid">
+        <div class="luxe-card tilt-card reveal">
+          <ul class="story-timeline">
+            <li>
+              <span class="timeline-label">Cội nguồn &amp; tuổi trẻ Quảng Ngãi</span>
+              <p class="timeline-text">Xuất phát từ mảnh đất <strong>Quảng Ngãi</strong> giàu nghĩa tình, từng theo học tại <strong>THPT số 1 Mộ Đức</strong> — nơi nuôi dưỡng sự bền bỉ và chân chất trong từng bước đi.</p>
+            </li>
+            <li>
+              <span class="timeline-label">Nền tảng Quản trị Kinh doanh</span>
+              <p class="timeline-text">Học chuyên ngành <strong>QTKD tại Đại học Kinh tế TP.HCM</strong> với tinh thần gần gũi, tích cực được ghi lại ngay trên trang giới thiệu cá nhân.</p>
+            </li>
+            <li>
+              <span class="timeline-label">Kinh nghiệm ngành Tài chính – Ngân hàng</span>
+              <p class="timeline-text">Từng công tác tại <strong>MBBank – Ngân hàng Quân Đội</strong>, rèn giũa tư duy bài bản, kỷ luật và tác phong chuyên nghiệp.</p>
+            </li>
+            <li>
+              <span class="timeline-label">Chèo lái Cty TNHH Thực Phẩm Tadichi</span>
+              <p class="timeline-text">Hiện sống và làm việc tại <strong>Thành phố Hồ Chí Minh</strong> với vai trò <strong>CEO tại Cty TNHH Thực Phẩm Tadichi</strong> (<em>tadichi.com</em>) — chuyên sỉ đồ ăn vặt và thực phẩm tiện lợi phân phối toàn quốc.</p>
+            </li>
+            <li>
+              <span class="timeline-label">Điểm tựa gia đình ấm áp</span>
+              <p class="timeline-text">Song hành cùng công việc là mái ấm yêu thương bên người bạn đời <strong>Bích Chi</strong> và các con trong những dịp Trung Thu, mùa hè ý nghĩa.</p>
+            </li>
+          </ul>
+
+          <div class="story-quote">
+            “Học mà vui, vui mà học.” — Phương châm giản dị được Dang Thai Duy lưu giữ từ những ngày học tập tại Đại học Kinh tế TP.HCM.
+          </div>
+        </div>
+
+        <div class="luxe-card story-visual-card tilt-card reveal">
+          <div class="photo-frame-art" data-lightbox="true" data-caption="Dang Thai Duy phát biểu tại Lễ ra mắt Ban Chấp hành Công đoàn Cơ sở Công ty TNHH Thực Phẩm TADICHI nhiệm kỳ 2026–2031 (24/11/2026).">
+            <img src="assets/images/moment-04.jpg" alt="Dang Thai Duy phát biểu tại Lễ ra mắt Ban Chấp hành Công đoàn Cơ sở TADICHI" data-orig-w="1536" data-orig-h="2048">
+          </div>
+          <p class="photo-caption-bar">
+            <strong>24/11/2026 · Dấu mốc nội bộ ý nghĩa</strong><br>
+            Phát biểu tại Lễ ra mắt Ban Chấp hành Công đoàn Cơ sở Công ty TNHH Thực Phẩm TADICHI nhiệm kỳ 2026–2031.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="loc-divider" aria-hidden="true"><span>✦</span></div>
+
+    <!-- TRANG LỘC 3: ĐIỂM NHẤN & GIÁ TRỊ LAN TỎA -->
+    <section id="loc-3" data-loc="3" class="loc-section">
+      <div class="section-header reveal">
+        <div class="loc-badge">✦ Trang Lộc 3 · Điểm Nhấn &amp; Giá Trị Lan Tỏa ✦</div>
+        <h2 class="section-title">Bốn Dấu Ấn Đẹp Của Tadichi Food</h2>
+        <p class="section-subtitle">
+          Từ gian hàng hội chợ, sản phẩm chuẩn an toàn thực phẩm đến văn hóa gắn kết đội ngũ và cộng đồng doanh nhân.
+        </p>
+      </div>
+
+      <div class="highlights-grid">
+        <article class="highlight-card tilt-card reveal">
+          <div class="highlight-icon" aria-hidden="true">🏮</div>
+          <span class="highlight-tag">03/12/2026 · Đường Đi Bộ Nguyễn Huệ</span>
+          <h3 class="highlight-title">Hiện Diện Tại Festival OCOP Việt Nam 2026</h3>
+          <p class="highlight-desc">
+            Anh Tú – Tadichi Food mang gian hàng thực phẩm trưng bày tại sự kiện <strong>Festival OCOP Việt Nam 2026</strong> ngay trung tâm TP. Hồ Chí Minh, nhiệt thành mời quý khách hàng ghé tham quan và trải nghiệm hương vị.
+          </p>
+        </article>
+
+        <article class="highlight-card tilt-card reveal">
+          <div class="highlight-icon" aria-hidden="true">⭐</div>
+          <span class="highlight-tag">ATTP · Hóa Đơn VAT · Phân Phối Toàn Quốc</span>
+          <h3 class="highlight-title">Sản Phẩm Chủ Lực Chuẩn Vị &amp; Tiện Lợi</h3>
+          <p class="highlight-desc">
+            Nguồn hàng sỉ tận xưởng, đầy đủ chứng nhận ATTP và hóa đơn VAT, đồng hành cùng đại lý, quán ăn và cửa hàng kinh doanh thực phẩm trên cả nước.
+          </p>
+          <div class="product-pills">
+            <span class="product-pill">Khô Gà Ngũ Vị ST (bao bì mới)</span>
+            <span class="product-pill">Sốt Ăn Liền Dạng Thẻ Anh Tú (OCOP 3 sao)</span>
+            <span class="product-pill">Nước Sốt Ăn Liền Anh Tú</span>
+            <span class="product-pill">Tép sấy giòn trưng bày tại OCOP</span>
+          </div>
+        </article>
+
+        <article class="highlight-card tilt-card reveal">
+          <div class="highlight-icon" aria-hidden="true">🤝</div>
+          <span class="highlight-tag">24/11/2026 · Ngày Văn Hóa Việt Nam</span>
+          <h3 class="highlight-title">Văn Hóa Đồng Hành &amp; Công Đoàn Cơ Sở</h3>
+          <p class="highlight-desc">
+            Sự kiện ra mắt <strong>Ban Chấp hành Công đoàn Cơ sở Công ty TNHH Thực Phẩm TADICHI nhiệm kỳ 2026–2031</strong> thể hiện sự trân trọng con người, chăm lo đời sống tập thể và xây dựng mái nhà chung đoàn kết.
+          </p>
+        </article>
+
+        <article class="highlight-card tilt-card reveal">
+          <div class="highlight-icon" aria-hidden="true">🌿</div>
+          <span class="highlight-tag">Doanh Nhân &amp; Năng Lượng Tích Cực</span>
+          <h3 class="highlight-title">Kết Nối Cộng Đồng &amp; Ấm Áp Gia Đình</h3>
+          <p class="highlight-desc">
+            Tích cực tham gia <strong>Đại hội Chi hội Tây Sài Gòn Lần I – Doanh Nhân Sài Gòn (2026–2031)</strong>, đồng thời luôn dành trọn những khoảnh khắc yêu thương bên người thân trong đêm tiệc <em>Tadichi Gala Dinner Party</em> tại Đà Lạt và mùa hè 2026.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <div class="loc-divider" aria-hidden="true"><span>✦</span></div>
+
+    <!-- TRANG LỘC 4: NHỮNG KHOẢNH KHẮC ĐÁNG NHỚ -->
+    <section id="loc-4" data-loc="4" class="loc-section">
+      <div class="section-header reveal">
+        <div class="loc-badge">✦ Trang Lộc 4 · Những Khoảnh Khắc Đáng Nhớ ✦</div>
+        <h2 class="section-title">Bộ Sưu Tập Kỷ Niệm Đã Được Làm Nét</h2>
+        <p class="section-subtitle">
+          Từng khung hình gốc từ Facebook được khử mờ, cân bằng ánh sáng dịu ấm và bố trí khung ảnh nghệ thuật vừa vặn để giữ trọn nét sắc sảo tự nhiên.
+        </p>
+      </div>
+
+      <p class="gallery-hint">✦ Chạm vào bất kỳ bức ảnh nào để phóng to ngắm trọn vẹn ✦</p>
+
+      <!-- HD Landscape Featured Row -->
+      <div class="gallery-hd-row">
+        <figure class="gallery-item-hd reveal" style="margin:0;">
+          <div class="photo-frame-hd" data-lightbox="true" data-caption="24/11/2026 — Tập thể Công ty TNHH Thực Phẩm TADICHI trong Lễ ra mắt Ban Chấp hành Công đoàn Cơ sở nhiệm kỳ 2026–2031.">
+            <img src="assets/images/moment-03.jpg" alt="Tập thể Công ty TNHH Thực Phẩm TADICHI tại Lễ ra mắt Ban Chấp hành Công đoàn Cơ sở" data-orig-w="2048" data-orig-h="1536">
+          </div>
+          <div style="text-align:center;">
+            <span class="gallery-item-date">24/11/2026</span>
+          </div>
+          <figcaption class="gallery-item-caption">
+            Tập thể <strong>Công ty TNHH Thực Phẩm TADICHI</strong> rạng rỡ tại Lễ ra mắt Ban Chấp hành Công đoàn Cơ sở nhiệm kỳ 2026–2031.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item-hd reveal" style="margin:0;">
+          <div class="photo-frame-hd" data-lightbox="true" data-caption="13/11/2026 — Dang Thai Duy cùng các doanh nhân tại Đại hội Chi hội Tây Sài Gòn Lần I (Doanh Nhân Sài Gòn, nhiệm kỳ 2026–2031).">
+            <img src="assets/images/moment-05.jpg" alt="Đại hội Chi hội Tây Sài Gòn Lần I - Doanh Nhân Sài Gòn nhiệm kỳ 2026-2031" data-orig-w="2048" data-orig-h="1366">
+          </div>
+          <div style="text-align:center;">
+            <span class="gallery-item-date">13/11/2026</span>
+          </div>
+          <figcaption class="gallery-item-caption">
+            Khoảnh khắc vinh dự nhận hoa và giấy khen tại <strong>Đại hội Chi hội Tây Sài Gòn Lần I</strong> — Hội Doanh Nhân Sài Gòn (2026–2031).
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Portrait & Art-Framed Moments Grid (Never stretched full-bleed) -->
+      <div class="gallery-art-grid">
+        <figure class="gallery-item reveal" style="margin:0;">
+          <div class="photo-frame-art" data-lightbox="true" data-caption="03/12/2026 — Dang Thai Duy cùng cộng sự giới thiệu sản phẩm Anh Tú – Tadichi Food tại Festival OCOP Việt Nam 2026 (Đường Đi Bộ Nguyễn Huệ).">
+            <img src="assets/images/moment-01.jpg" alt="Gian hàng Anh Tú - Tadichi Food tại Festival OCOP Việt Nam 2026" data-orig-w="1153" data-orig-h="2048">
+          </div>
+          <span class="gallery-item-date">03/12/2026</span>
+          <figcaption class="gallery-item-caption">
+            Gian hàng <strong>Anh Tú – Tadichi Food</strong> tại Festival OCOP Việt Nam 2026 trên Đường Đi Bộ Nguyễn Huệ.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" style="margin:0;">
+          <div class="photo-frame-art" data-lightbox="true" data-caption="03/12/2026 — Nụ cười tự tin trước cổng khu trưng bày OCOP Thành phố Hồ Chí Minh.">
+            <img src="assets/images/moment-02.jpg" alt="Dang Thai Duy trước cổng OCOP Thành phố Hồ Chí Minh" data-orig-w="1153" data-orig-h="2048">
+          </div>
+          <span class="gallery-item-date">03/12/2026</span>
+          <figcaption class="gallery-item-caption">
+            Dấu ấn tự hào trước cổng <strong>OCOP Thành phố Hồ Chí Minh</strong> — lan tỏa hương vị Việt.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" style="margin:0;">
+          <div class="photo-frame-art" data-lightbox="true" data-caption="17/10/2026 — Nước Sốt Ăn Liền Anh Tú Food dạng thẻ nhỏ gọn (10–12g) đạt chuẩn OCOP 3 sao, tiện lợi cho quán ăn và cửa hàng toàn quốc.">
+            <img src="assets/images/moment-06.jpg" alt="Nước Sốt Ăn Liền Anh Tú Food dạng thẻ đạt chuẩn OCOP 3 sao" data-orig-w="1086" data-orig-h="1448">
+          </div>
+          <span class="gallery-item-date">17/10/2026</span>
+          <figcaption class="gallery-item-caption">
+            <strong>Nước Sốt Ăn Liền Anh Tú Food</strong> dạng thẻ nhỏ gọn (10–12g) đạt chuẩn <strong>OCOP 3 sao</strong>.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" style="margin:0;">
+          <div class="photo-frame-art" data-lightbox="true" data-caption="26–28/07/2026 — Khoảnh khắc ấm áp cùng người thân bên sân khấu đêm tiệc Tadichi Gala Dinner Party tại Dalat House.">
+            <img src="assets/images/moment-07.jpg" alt="Tadichi Gala Dinner Party tại Dalat House mùa hè 2026" data-orig-w="1153" data-orig-h="2048">
+          </div>
+          <span class="gallery-item-date">26–28/07/2026</span>
+          <figcaption class="gallery-item-caption">
+            Kỷ niệm ấm áp bên sân khấu <strong>Tadichi Gala Dinner Party</strong> tại Dalat House mùa hè 2026.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" style="margin:0;">
+          <div class="photo-frame-art" data-lightbox="true" data-caption="24/11/2026 — Dang Thai Duy phát biểu trong Lễ ra mắt Ban Chấp hành Công đoàn Cơ sở Công ty TNHH Thực Phẩm TADICHI nhiệm kỳ 2026–2031.">
+            <img src="assets/images/moment-04.jpg" alt="Phát biểu tại Lễ ra mắt Công đoàn Cơ sở TADICHI" data-orig-w="1536" data-orig-h="2048">
+          </div>
+          <span class="gallery-item-date">24/11/2026</span>
+          <figcaption class="gallery-item-caption">
+            Khoảnh khắc phát biểu tâm huyết tại buổi lễ ra mắt <strong>Công đoàn Cơ sở TADICHI</strong>.
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" style="margin:0;">
+          <div class="photo-frame-art" data-lightbox="true" data-caption="Ảnh bìa Facebook lưu giữ khung cảnh vườn quê xanh mát tại Quảng Ngãi — cội nguồn bình yên và nghĩa tình.">
+            <img src="assets/images/cover.jpg" alt="Vườn quê xanh mát Quảng Ngãi - ảnh bìa trang Facebook" data-orig-w="2048" data-orig-h="1536">
+          </div>
+          <span class="gallery-item-date">Kỷ niệm quê hương</span>
+          <figcaption class="gallery-item-caption">
+            Khung cảnh <strong>vườn quê xanh mát</strong> trên ảnh bìa — nơi lưu giữ nét bình yên và nghĩa tình.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="loc-divider" aria-hidden="true"><span>✦</span></div>
+
+    <!-- TRANG LỘC 5: LỜI CHÚC PHÁT TRIỂN & TRI ÂN CHÂN THÀNH -->
+    <section id="loc-5" data-loc="5" class="loc-section">
+      <div class="section-header reveal">
+        <div class="loc-badge">✦ Trang Lộc 5 · Lời Chúc &amp; Tri Ân Chân Thành ✦</div>
+        <h2 class="section-title">Thư Chúc Mừng Gửi Đến Tadichi Food</h2>
+      </div>
+
+      <article class="letter-wrap reveal">
+        <h3 class="letter-greeting">Kính gửi Tadichi Food và anh Dang Thai Duy thân mến,</h3>
+
+        <p>
+          Ngắm nhìn hành trình mà <strong>Tadichi Food</strong> đang bền bỉ vun đắp — từ từng gói sản phẩm sạch, đậm đà hương vị Việt đến những ngày hội <strong>Festival OCOP Việt Nam 2026</strong> rộn ràng, hay buổi lễ ra mắt <strong>Công đoàn Cơ sở Công ty TNHH Thực Phẩm TADICHI</strong> ấm áp tình đồng đội — ai cũng cảm nhận rõ tâm huyết, sự chỉn chu và ngọn lửa đam mê đang tỏa sáng trong từng việc nhỏ.
+        </p>
+
+        <p>
+          Món quà trực tuyến nhỏ bé này được gửi tặng cùng giai điệu ấm áp của bài hát <em>“Mary's Boy Child”</em> như một lời tri ân chân thành dành cho nguồn năng lượng tích cực, sự tận tâm và tinh thần dám nghĩ dám làm của <strong>Tadichi Food</strong>.
+        </p>
+
+        <div class="letter-highlight">
+          Kính chúc Tadichi Food luôn giữ trọn ngọn lửa đam mê,<br>
+          ngày một phát triển vững mạnh, bình an, thịnh vượng<br>
+          và mãi được thật nhiều khách hàng tin yêu, đồng hành!
+        </div>
+
+        <p>
+          Chúc anh <strong>Dang Thai Duy</strong> cùng đại gia đình <strong>Tadichi Food</strong> dồi dào sức khỏe, vạn sự hanh thông; mỗi đơn hàng trao đi đều đong đầy chữ <em>Tín</em> và chữ <em>Tâm</em>; chúc từng thành viên trong công ty luôn gắn bó, hạnh phúc và cùng nhau chinh phục thật nhiều cột mốc rực rỡ phía trước.
+        </p>
+
+        <div class="signature-block">
+          <p class="signature-label">Trân trọng gửi tặng &amp; kính chúc bình an,</p>
+          <p class="signature-script">Ngân Đỗ</p>
+          <p class="signature-contact">Điện thoại / Zalo: 0902.65.2225</p>
+        </div>
+      </article>
+    </section>
+
+    <div class="loc-divider" aria-hidden="true"><span>✦</span></div>
+
+    <!-- TRANG LỘC 6: KẾT NỐI FACEBOOK & LỜI HẸN -->
+    <section id="loc-6" data-loc="6" class="loc-section">
+      <div class="section-header reveal">
+        <div class="loc-badge">✦ Trang Lộc 6 · Kết Nối &amp; Lời Hẹn ✦</div>
+        <h2 class="section-title">Giữ Kết Nối &amp; Đồng Hành Dài Lâu</h2>
+        <p class="section-subtitle">
+          Mỗi mối nhân duyên tốt đẹp đều là một trang lộc đáng quý. Hẹn gặp lại trên những hành trình rực rỡ tiếp theo!
+        </p>
+      </div>
+
+      <div class="connect-grid">
+        <div class="connect-fb-card reveal">
+          <div>
+            <div style="font-size:2.1em; margin-bottom:10px;" aria-hidden="true">🌐</div>
+            <h3>Kết Nối Với Tadichi Food</h3>
+            <p>
+              Ghé thăm trang Facebook chính chủ của <strong>Dang Thai Duy</strong> (CEO Cty TNHH Thực Phẩm Tadichi) để cập nhật những câu chuyện mới nhất, hoạt động sự kiện và sản phẩm chất lượng.
+            </p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <a id="fbConnectBtn" href="https://www.facebook.com/thaiduy.dang" target="_blank" rel="noopener noreferrer" class="btn-fb-gold">
+              <span>👍</span>
+              <span>Kết Nối Facebook Chính Chủ</span>
+            </a>
+            <a href="https://tadichi.com" target="_blank" rel="noopener noreferrer" class="btn-web-subtle">
+              <span>🔗</span>
+              <span>Website chính thức: tadichi.com</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="keepsake-card reveal">
+          <div>
+            <div style="font-size:2.1em; margin-bottom:8px;" aria-hidden="true">💌</div>
+            <h3>Thẻ Liên Hệ Người Gửi</h3>
+            <p style="margin:0 0 8px; color:var(--espresso-soft); font-size:0.95em;">
+              Lưu giữ thông tin để luôn dễ dàng trò chuyện, kết nối và đồng hành cùng nhau:
+            </p>
+            <div style="font-weight:700; font-size:1.18em; color:var(--espresso);">Ngân Đỗ</div>
+            <div class="keepsake-phone">0902.65.2225</div>
+          </div>
+
+          <div class="contact-actions">
+            <a href="tel:0902652225" class="contact-btn primary-call">📞 Gọi điện</a>
+            <a href="https://zalo.me/0902652225" target="_blank" rel="noopener noreferrer" class="contact-btn">💬 Nhắn Zalo</a>
+            <button id="copyPhoneBtn" type="button" class="btn-copy-full">📋 Sao chép số 0902.65.2225</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-brand">Món quà gửi tặng đến Tadichi Food · 6 Trang Lộc · Đại Cát Đại Lợi</div>
+    <div>Thiết kế tri ân bởi <strong>Ngân Đỗ</strong> — <strong>0902.65.2225</strong> · Giai điệu: <em>Mary's Boy Child</em></div>
+  </footer>
+
+  <!-- ==================== LIGHTBOX ==================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn">
+    <button id="lbClose" type="button" class="lb-btn lb-close" aria-label="Đóng ảnh">✕</button>
+    <button id="lbPrev" type="button" class="lb-btn lb-prev" aria-label="Ảnh trước">‹</button>
+    <button id="lbNext" type="button" class="lb-btn lb-next" aria-label="Ảnh tiếp theo">›</button>
+    <div class="lightbox-stage">
+      <img id="lbImage" src="" alt="">
+    </div>
+    <p id="lbCaption" class="lightbox-caption"></p>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- 1. Font Scaler (A- / A+) ---------- */
+      const FONT_KEY = 'tadichi_font_scale_v1';
+      let fontScale = parseFloat(localStorage.getItem(FONT_KEY) || '1');
+      if (isNaN(fontScale) || fontScale < 0.85 || fontScale > 1.45) fontScale = 1;
+
+      function applyFontScale(val) {
+        fontScale = Math.round(Math.min(1.45, Math.max(0.85, val)) * 100) / 100;
+        document.documentElement.style.setProperty('--font-scale', String(fontScale));
+        try { localStorage.setItem(FONT_KEY, String(fontScale)); } catch (e) {}
+      }
+      applyFontScale(fontScale);
+
+      document.getElementById('fontUpBtn').addEventListener('click', function () {
+        applyFontScale(fontScale + 0.1);
+        showToast('Cỡ chữ: ' + Math.round(fontScale * 100) + '%');
+      });
+      document.getElementById('fontDownBtn').addEventListener('click', function () {
+        applyFontScale(fontScale - 0.1);
+        showToast('Cỡ chữ: ' + Math.round(fontScale * 100) + '%');
+      });
+
+      /* ---------- 2. Toast Helper ---------- */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2400);
+      }
+
+      /* ---------- 3. Copy Phone Button ---------- */
+      document.getElementById('copyPhoneBtn').addEventListener('click', function () {
+        const phone = '0902.65.2225';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(phone).then(function () {
+            showToast('Đã sao chép số ' + phone + ' của Ngân Đỗ!');
+          }).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+        function fallbackCopy() {
+          const ta = document.createElement('textarea');
+          ta.value = phone;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          showToast('Đã sao chép số ' + phone + ' của Ngân Đỗ!');
+        }
+      });
+
+      /* ---------- 4. Audio Control + Warm Fade-In + Gentle Fallback ---------- */
+      const audio = document.getElementById('bgMusic');
+      const musicBtn = document.getElementById('musicToggleBtn');
+      const musicLabel = musicBtn.querySelector('.music-label');
+      let fadeTimer = null;
+      let fallbackOscCtx = null;
+      let fallbackActive = false;
+
+      function updateMusicUI(isPlaying) {
+        musicBtn.classList.toggle('playing', isPlaying);
+        musicBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+        musicLabel.textContent = isPlaying ? 'Tắt nhạc' : 'Bật nhạc';
+      }
+
+      function fadeAudioVolume(target, durationMs) {
+        clearInterval(fadeTimer);
+        const start = audio.volume;
+        const steps = 18;
+        const stepMs = durationMs / steps;
+        let current = 0;
+        fadeTimer = setInterval(function () {
+          current++;
+          const ratio = Math.min(1, current / steps);
+          try {
+            audio.volume = Math.max(0, Math.min(1, start + (target - start) * ratio));
+          } catch (e) {}
+          if (current >= steps) clearInterval(fadeTimer);
+        }, stepMs);
+      }
+
+      function startGentleAmbientFallback() {
+        if (fallbackActive) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          fallbackOscCtx = new AC();
+          const notes = [261.63, 329.63, 392.00, 493.88];
+          const master = fallbackOscCtx.createGain();
+          master.gain.value = 0.04;
+          master.connect(fallbackOscCtx.destination);
+          notes.forEach(function (freq) {
+            const osc = fallbackOscCtx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            osc.connect(master);
+            osc.start();
+          });
+          fallbackActive = true;
+          updateMusicUI(true);
+        } catch (e) {}
+      }
+
+      function stopGentleAmbientFallback() {
+        if (fallbackOscCtx) {
+          try { fallbackOscCtx.close(); } catch (e) {}
+          fallbackOscCtx = null;
+        }
+        fallbackActive = false;
+      }
+
+      function playGiftMusic() {
+        try {
+          audio.volume = 0.15;
+          const p = audio.play();
+          if (p && typeof p.then === 'function') {
+            p.then(function () {
+              stopGentleAmbientFallback();
+              updateMusicUI(true);
+              fadeAudioVolume(0.75, 1800);
+            }).catch(function () {
+              if (audio.error) startGentleAmbientFallback();
+              else updateMusicUI(false);
+            });
+          } else {
+            updateMusicUI(true);
+            fadeAudioVolume(0.75, 1800);
+          }
+        } catch (e) {
+          startGentleAmbientFallback();
+        }
+      }
+
+      audio.addEventListener('error', function () {
+        if (!audio.paused) startGentleAmbientFallback();
+      });
+      audio.addEventListener('play', function () { updateMusicUI(true); });
+      audio.addEventListener('pause', function () { if (!fallbackActive) updateMusicUI(false); });
+
+      musicBtn.addEventListener('click', function () {
+        if (fallbackActive) {
+          stopGentleAmbientFallback();
+          updateMusicUI(false);
+          showToast('Đã tắt nhạc nền');
+          return;
+        }
+        if (audio.paused) {
+          playGiftMusic();
+          showToast("Đang phát: Mary's Boy Child");
+        } else {
+          clearInterval(fadeTimer);
+          audio.pause();
+          updateMusicUI(false);
+          showToast('Đã tạm dừng nhạc nền');
+        }
+      });
+
+      /* ---------- 5. Welcome Overlay Open Interaction ---------- */
+      const overlay = document.getElementById('welcomeOverlay');
+      const bloom = document.getElementById('giftBloom');
+      const openBtn = document.getElementById('openGiftBtn');
+
+      openBtn.addEventListener('click', function () {
+        // Trigger audio synchronously inside user gesture
+        playGiftMusic();
+
+        bloom.classList.add('active');
+        setTimeout(function () {
+          overlay.classList.add('is-hidden');
+        }, 120);
+        setTimeout(function () {
+          bloom.classList.remove('active');
+          overlay.setAttribute('aria-hidden', 'true');
+        }, 980);
+      });
+
+      /* ---------- 6. Scroll Reveal & Active Trang Lộc Indicator ---------- */
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              en.target.classList.add('is-visible');
+              revObs.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(function (el) { revObs.observe(el); });
+
+        const sections = document.querySelectorAll('[data-loc]');
+        const navDots = document.querySelectorAll('[data-nav]');
+        const secObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              const id = en.target.getAttribute('data-loc');
+              navDots.forEach(function (d) {
+                d.classList.toggle('active', d.getAttribute('data-nav') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-38% 0px -48% 0px', threshold: 0.01 });
+        sections.forEach(function (s) { secObs.observe(s); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      /* ---------- 7. Click-to-Zoom Lightbox ---------- */
+      const lightbox = document.getElementById('lightbox');
+      const lbImage = document.getElementById('lbImage');
+      const lbCaption = document.getElementById('lbCaption');
+      const triggers = Array.from(document.querySelectorAll('[data-lightbox="true"]'));
+      let lbIndex = 0;
+
+      const items = triggers.map(function (el) {
+        const img = el.tagName === 'IMG' ? el : el.querySelector('img');
+        return {
+          src: img ? img.getAttribute('src') : '',
+          alt: img ? img.getAttribute('alt') : '',
+          caption: el.getAttribute('data-caption') || (img ? img.getAttribute('alt') : '')
+        };
+      });
+
+      function openLightbox(idx) {
+        lbIndex = (idx + items.length) % items.length;
+        const item = items[lbIndex];
+        lbImage.src = item.src;
+        lbImage.alt = item.alt;
+        lbCaption.textContent = item.caption;
+        lightbox.classList.add('open');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+      }
+
+      triggers.forEach(function (el, idx) {
+        el.addEventListener('click', function () { openLightbox(idx); });
+      });
+
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+      document.getElementById('lbPrev').addEventListener('click', function () { openLightbox(lbIndex - 1); });
+      document.getElementById('lbNext').addEventListener('click', function () { openLightbox(lbIndex + 1); });
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
+        else if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
+      });
+
+      /* ---------- 8. Subtle 4D Champagne-Gold Bokeh Canvas ---------- */
+      const canvas = document.getElementById('bokehCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0, rafId = null;
+      const motes = [];
+      const COUNT = window.innerWidth < 600 ? 18 : 30;
+
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      for (let i = 0; i < COUNT; i++) {
+        motes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 2 + Math.random() * 5.5,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -0.18 - Math.random() * 0.32,
+          alpha: 0.16 + Math.random() * 0.38,
+          phase: Math.random() * Math.PI * 2,
+          hue: Math.random() > 0.35 ? '243, 217, 146' : '212, 138, 42'
+        });
+      }
+
+      function drawBokeh(t) {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < motes.length; i++) {
+          const m = motes[i];
+          m.x += m.vx + Math.sin(t * 0.0005 + m.phase) * 0.14;
+          m.y += m.vy;
+          if (m.y < -20) {
+            m.y = height + 20;
+            m.x = Math.random() * width;
+          }
+          if (m.x < -20) m.x = width + 20;
+          if (m.x > width + 20) m.x = -20;
+
+          const twinkle = 0.72 + Math.sin(t * 0.0014 + m.phase) * 0.28;
+          const a = m.alpha * twinkle;
+          const grad = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 2.6);
+          grad.addColorStop(0, 'rgba(' + m.hue + ', ' + a.toFixed(3) + ')');
+          grad.addColorStop(1, 'rgba(' + m.hue + ', 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r * 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        rafId = requestAnimationFrame(drawBokeh);
+      }
+
+      function startBokeh() {
+        if (!rafId) rafId = requestAnimationFrame(drawBokeh);
+      }
+      function stopBokeh() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) stopBokeh();
+        else startBokeh();
+      });
+      if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        startBokeh();
+      }
+    })();
+  </script>
+</body>
+</html>
